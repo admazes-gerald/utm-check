@@ -4,6 +4,14 @@
   "description": "GA4-aware UTM linter and default channel grouping checker",
   "type": "module",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/admazes-gerald/utm-check.git"
+  },
+  "homepage": "https://github.com/admazes-gerald/utm-check#readme",
+  "bugs": {
+    "url": "https://github.com/admazes-gerald/utm-check/issues"
+  },
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "bin": {
