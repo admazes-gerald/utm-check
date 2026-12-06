@@ -180,58 +180,61 @@ export function lintUrl(rawUrl: string, config?: UtmConfig): LintResult {
     }
   }
 
-  // 5. Team governance allowlists
+  // 5. Team governance allowlists (skipped on internal ownDomains where UTMs are forbidden)
   const sourceVal = parsed.utmParams.utm_source?.trim();
-  if (config?.allowedSources && config.allowedSources.length > 0 && sourceVal) {
-    if (!config.allowedSources.includes(sourceVal)) {
-      const caseMatch = config.allowedSources.find(
-        (allowed) => allowed.toLowerCase() === sourceVal.toLowerCase(),
-      );
-      issues.push({
-        code: 'DISALLOWED_VALUE',
-        severity: 'error',
-        param: 'utm_source',
-        message: `utm_source "${sourceVal}" is not in allowedSources.`,
-        suggestion: caseMatch
-          ? `Use exact allowed value "${caseMatch}".`
-          : `Use one of the allowed utm_source values: ${config.allowedSources.join(', ')}.`,
-      });
-    }
-  }
-
   const mediumVal = parsed.utmParams.utm_medium?.trim();
-  if (config?.allowedMediums && config.allowedMediums.length > 0 && mediumVal) {
-    if (!config.allowedMediums.includes(mediumVal)) {
-      const caseMatch = config.allowedMediums.find(
-        (allowed) => allowed.toLowerCase() === mediumVal.toLowerCase(),
-      );
-      issues.push({
-        code: 'DISALLOWED_VALUE',
-        severity: 'error',
-        param: 'utm_medium',
-        message: `utm_medium "${mediumVal}" is not in allowedMediums.`,
-        suggestion: caseMatch
-          ? `Use exact allowed value "${caseMatch}".`
-          : `Use one of the allowed utm_medium values: ${config.allowedMediums.join(', ')}.`,
-      });
-    }
-  }
-
   const campaignVal = parsed.utmParams.utm_campaign?.trim();
-  if (config?.allowedCampaigns && config.allowedCampaigns.length > 0 && campaignVal) {
-    if (!config.allowedCampaigns.includes(campaignVal)) {
-      const caseMatch = config.allowedCampaigns.find(
-        (allowed) => allowed.toLowerCase() === campaignVal.toLowerCase(),
-      );
-      issues.push({
-        code: 'DISALLOWED_VALUE',
-        severity: 'error',
-        param: 'utm_campaign',
-        message: `utm_campaign "${campaignVal}" is not in allowedCampaigns.`,
-        suggestion: caseMatch
-          ? `Use exact allowed value "${caseMatch}".`
-          : `Use one of the allowed utm_campaign values: ${config.allowedCampaigns.join(', ')}.`,
-      });
+
+  if (!ownDomain) {
+    if (config?.allowedSources && config.allowedSources.length > 0 && sourceVal) {
+      if (!config.allowedSources.includes(sourceVal)) {
+        const caseMatch = config.allowedSources.find(
+          (allowed) => allowed.toLowerCase() === sourceVal.toLowerCase(),
+        );
+        issues.push({
+          code: 'DISALLOWED_VALUE',
+          severity: 'error',
+          param: 'utm_source',
+          message: `utm_source "${sourceVal}" is not in allowedSources.`,
+          suggestion: caseMatch
+            ? `Use exact allowed value "${caseMatch}".`
+            : `Use one of the allowed utm_source values: ${config.allowedSources.join(', ')}.`,
+        });
+      }
+    }
+
+    if (config?.allowedMediums && config.allowedMediums.length > 0 && mediumVal) {
+      if (!config.allowedMediums.includes(mediumVal)) {
+        const caseMatch = config.allowedMediums.find(
+          (allowed) => allowed.toLowerCase() === mediumVal.toLowerCase(),
+        );
+        issues.push({
+          code: 'DISALLOWED_VALUE',
+          severity: 'error',
+          param: 'utm_medium',
+          message: `utm_medium "${mediumVal}" is not in allowedMediums.`,
+          suggestion: caseMatch
+            ? `Use exact allowed value "${caseMatch}".`
+            : `Use one of the allowed utm_medium values: ${config.allowedMediums.join(', ')}.`,
+        });
+      }
+    }
+
+    if (config?.allowedCampaigns && config.allowedCampaigns.length > 0 && campaignVal) {
+      if (!config.allowedCampaigns.includes(campaignVal)) {
+        const caseMatch = config.allowedCampaigns.find(
+          (allowed) => allowed.toLowerCase() === campaignVal.toLowerCase(),
+        );
+        issues.push({
+          code: 'DISALLOWED_VALUE',
+          severity: 'error',
+          param: 'utm_campaign',
+          message: `utm_campaign "${campaignVal}" is not in allowedCampaigns.`,
+          suggestion: caseMatch
+            ? `Use exact allowed value "${caseMatch}".`
+            : `Use one of the allowed utm_campaign values: ${config.allowedCampaigns.join(', ')}.`,
+        });
+      }
     }
   }
 

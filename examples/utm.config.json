@@ -1,0 +1,32 @@
+{
+  "ownDomains": [
+    "internal.example.com"
+  ],
+  "requiredParams": [
+    "utm_source",
+    "utm_medium",
+    "utm_campaign"
+  ],
+  "allowedSources": [
+    "google",
+    "bing",
+    "facebook",
+    "instagram",
+    "linkedin",
+    "youtube",
+    "klaviyo",
+    "partner_blog"
+  ],
+  "allowedMediums": [
+    "cpc",
+    "paid_social",
+    "paid_video",
+    "display",
+    "email",
+    "organic",
+    "social",
+    "referral",
+    "affiliate"
+  ],
+  "whitespaceReplacement": "_"
+}

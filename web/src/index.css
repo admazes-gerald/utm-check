@@ -1,0 +1,112 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+:root {
+  --surface-page: #f8f7f4;
+  --surface-card: #ffffff;
+  --surface-subtle: #f2f0eb;
+  --border-hairline: #e4e1d8;
+  --border-strong: #cfcabe;
+  --ink-primary: #141517;
+  --ink-secondary: #525660;
+  --ink-muted: #767b87;
+  --accent-emerald: #047857;
+  --accent-emerald-bg: #ecfdf5;
+  --accent-emerald-border: #a7f3d0;
+  --accent-amber: #b45309;
+  --accent-amber-bg: #fffbeb;
+  --accent-amber-border: #fde68a;
+  --accent-rose: #be123c;
+  --accent-rose-bg: #fff1f2;
+  --accent-rose-border: #fecdd3;
+  --accent-cobalt: #1d4ed8;
+  --accent-cobalt-bg: #eff6ff;
+  --accent-cobalt-border: #bfdbfe;
+}
+
+html,
+body {
+  background-color: var(--surface-page);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.workbench-surface {
+  background: var(--surface-card);
+  border: 1px solid var(--border-hairline);
+  box-shadow:
+    0 1px 2px rgba(20, 21, 23, 0.04),
+    0 6px 20px -10px rgba(20, 21, 23, 0.06);
+}
+
+.workbench-subtle {
+  background: var(--surface-subtle);
+  border: 1px solid var(--border-hairline);
+}
+
+.mono-code {
+  font-family: var(--font-mono);
+  font-variant-ligatures: none;
+}
+
+.tab-button {
+  transition:
+    background-color 150ms ease,
+    color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.example-pill {
+  transition:
+    background-color 140ms ease,
+    border-color 140ms ease,
+    transform 120ms ease;
+}
+
+.example-pill:not(.example-pill-active):hover {
+  border-color: var(--border-strong);
+  background-color: #ffffff;
+}
+
+.example-pill-active:hover {
+  border-color: #26282c;
+  background-color: #26282c;
+}
+
+.example-pill:active {
+  transform: translateY(1px);
+}
+
+.dropzone-idle {
+  border: 1.5px dashed var(--border-strong);
+  background: linear-gradient(180deg, #ffffff 0%, #faf9f6 100%);
+  transition:
+    border-color 160ms ease,
+    background-color 160ms ease;
+}
+
+.dropzone-active {
+  border: 1.5px dashed var(--accent-cobalt);
+  background: var(--accent-cobalt-bg);
+}
+
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-panel {
+  animation: fadeSlideIn 180ms ease-out;
+}

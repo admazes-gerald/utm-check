@@ -1,0 +1,9 @@
+campaign_name,channel_intent,destination_url
+Spring Brand Search,Paid Search,https://example.com/pricing?utm_source=google&utm_medium=cpc&utm_campaign=spring_brand_2026
+Meta Retargeting,Paid Social,https://example.com/demo?utm_source=facebook&utm_medium=paid_social&utm_campaign=q2_retargeting
+Newsletter Trap,Email,https://example.com/blog/ga4?utm_source=klaviyo&utm_medium=newsletter&utm_campaign=weekly_digest
+Broken Hash Order,Paid Search,https://example.com/landing#pricing?utm_source=google&utm_medium=cpc&utm_campaign=spring_launch
+Case & Spaces Issue,Paid Social,https://example.com/signup?utm_source=LinkedIn&utm_medium=Paid_Social&utm_campaign=Spring%20Promo
+Duplicate Question Mark,Paid Video,https://example.com/watch?ref=promo?utm_source=youtube&utm_medium=cpv&utm_campaign=product_tour
+Missing Campaign,Affiliates,https://example.com/deals?utm_source=impact&utm_medium=affiliate
+Internal Link Leak,Internal,https://internal.example.com/dashboard?utm_source=banner&utm_medium=referral&utm_campaign=nav_cta
